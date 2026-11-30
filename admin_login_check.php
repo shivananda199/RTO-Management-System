@@ -9,10 +9,12 @@
 				if(isset($_POST['submit'])){
 					$username=$_POST["username"];
 					$password=$_POST["password"];
-					$sql="select name from admin where username='$username' and password='$password'";
+					$stmt = $conn->prepare("select name from admin where username=? and password=?");
+					$stmt->bind_param("ss", $username, $password);
+					$stmt->execute();
 					
 					
-					$result = $conn->query($sql);
+					$result = $stmt->get_result();
 					
 					$row2=mysqli_fetch_row($result);
 					if (mysqli_num_rows($result) > 0) {
